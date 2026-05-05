@@ -79,8 +79,8 @@ PUBLISHED_ARTICLES_DIR: "02_AREAS/个人成长/已发表/"
 # 从该目录中找最近 N 篇已发表文章（frontmatter published 最新），取其 source 字段作为链接
 
 # ─── 固定素材 URL（微信 CDN，无需重复上传）──────────────────
-END_IMAGE_URL: "https://mmbiz.qpic.cn/mmbiz_jpg/IwEs7jAvuX4BwlEECuqMgtE0lU0d7ic0IjwObNrRCgiazXh1SWfD6tl8V5KiaCriaWfico9dGlLV0UFumDyic94zyibkw/640?wx_fmt=jpeg"
-QR_CODE_URL: "https://mmbiz.qpic.cn/sz_mmbiz_gif/zsY59VDb2rjK55ewlue1vjd6Ce5oHqibeVfibr6RgjiaYV4Bk94sUF70eYq36rA10R4A4hss44Zh4QgNYhfyfkfLA/640?wx_fmt=gif"
+END_IMAGE_URL: "https://mmbiz.qpic.cn/mmbiz_jpg/IwEs7jAvuX4BwlEECuqMgtE0lU0d7ic0IjwObNrRCgiazXh1SWfD6tL8V5KiaCriaWfico9dGlLV0UFumDyic94zyibkw/640?wx_fmt=jpeg"
+QR_CODE_URL: "https://mmbiz.qpic.cn/sz_mmbiz_png/PaocencFaMDZmt1KzSe9B9D4djsVTTJ4aaALUxqxQmkjvQAHdviaWjnmLCgQbibryluA0iaMGAEpF8aYibhqhYmjtb2XfkWTpmoZKylQ5ibrPDNM/640?wx_fmt=png"
 ```
 
 ## Trigger And Boundary
@@ -176,8 +176,8 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 ### 区块 1：引导关注横栏
 
 ```html
-<section style="margin:0 0 20px;padding:10px 16px;background:rgb(248,57,41);border-radius:6px;text-align:center;">
-  <span style="color:#fff;font-size:15px;letter-spacing:1px;">这是大橙小原的第</span><strong style="color:#fff;font-size:20px;margin:0 3px;">{ARTICLE_NUM}</strong><span style="color:#fff;font-size:15px;letter-spacing:1px;">篇原创文章，欢迎点赞与关注！</span>
+<section style="margin:0 0 20px;padding:10px 16px;background:#fff;border:1px solid #111;border-radius:6px;text-align:center;">
+  <span style="color:#1a6ae8;font-size:15px;font-weight:700;letter-spacing:1px;">这是大橙小原的第</span><strong style="color:#1a6ae8;font-size:20px;margin:0 3px;">{ARTICLE_NUM}</strong><span style="color:#1a6ae8;font-size:15px;font-weight:700;letter-spacing:1px;">篇原创文章，欢迎点赞与关注！</span>
 </section>
 ```
 
@@ -210,7 +210,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 ### 区块 4：字数 / 阅读时间
 
 ```html
-<p style="margin:0 0 24px;font-size:13px;color:#aaa;text-align:center;letter-spacing:0.5px;">全文约 {WORD_COUNT} 字，阅读约需 {READ_MIN} 分钟</p>
+<p style="margin:0 0 24px;font-size:13px;color:#aaa;text-align:right;letter-spacing:0.5px;">全文约 {WORD_COUNT} 字，阅读约需 {READ_MIN} 分钟</p>
 ```
 
 ---
@@ -279,6 +279,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
   <p style="margin:0 0 4px;font-size:13px;color:#aaa;line-height:1.75;">个人转载内容至朋友圈和群聊天，无需特别申请版权许可。</p>
   <p style="margin:0 0 16px;font-size:13px;color:#aaa;line-height:1.75;">用心记录 美好生活 &nbsp;·&nbsp; Life is so short...</p>
   <p style="margin:0 0 4px;font-size:13px;color:#888;">今天是公众号日更第 <strong style="color:rgb(248,57,41);">{DAY_STREAK}</strong>/{STREAK_TARGET} 天</p>
+  <p style="margin:0 0 4px;font-size:13px;color:#888;">今天是晚 10 点半睡觉，</p>
   <p style="margin:0;font-size:13px;color:#888;">5点半 早冥读写跑 第 <strong style="color:rgb(248,57,41);">{DAY_STREAK}</strong>/{STREAK_TARGET} 天</p>
 </section>
 ```
