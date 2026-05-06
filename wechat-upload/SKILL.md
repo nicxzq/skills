@@ -248,7 +248,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 ```html
 <section style="text-align:center;margin:20px 0;">
-  <img src="https://mmbiz.qpic.cn/sz_mmbiz_gif/zsY59VDb2rjK55ewlue1vjd6Ce5oHqibeVfibr6RgjiaYV4Bk94sUF70eYq36rA10R4A4hss44Zh4QgNYhfyfkfLA/640?wx_fmt=gif" style="width:200px;height:200px;display:block;margin:0 auto 8px;">
+  <img src="https://mmbiz.qpic.cn/sz_mmbiz_png/PaocencFaMDZmt1KzSe9B9D4djsVTTJ4aaALUxqxQmkjvQAHdviaWjnmLCgQbibryluA0iaMGAEpF8aYibhqhYmjtb2XfkWTpmoZKylQ5ibrPDNM/640?wx_fmt=png" style="width:200px;height:200px;display:block;margin:0 auto 8px;">
   <p style="margin:0;font-size:13px;color:#888;">— 长按或扫一扫，加我好友 —</p>
 </section>
 ```
