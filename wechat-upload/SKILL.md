@@ -130,7 +130,7 @@ QR_CODE_URL: "https://mmbiz.qpic.cn/sz_mmbiz_png/PaocencFaMDZmt1KzSe9B9D4djsVTTJ
 
 ```yaml
 title:          # H1 或 frontmatter aliases[0]
-digest:         # frontmatter 导读段，压缩到 54 字以内
+digest:         # frontmatter 导读段，压缩到 54 字以内（API 截断上限 53 字节）
 author:         # AUTHOR_NAME
 body_markdown:  # 去掉 frontmatter 和 wikilinks 后的纯正文 Markdown
 cover_url:      # 正文第一张图片 URL（本地或远程）
@@ -146,6 +146,7 @@ existing_draft_media_id:  # 仅更新旧草稿时使用
 - `digest`：优先 frontmatter 中 `**导读：**` 段落内容；否则第一段正文，截断到 54 字。
 - `body_markdown`：去掉 frontmatter YAML 块、`![[...]]` 嵌入、`[[xxx]]` 替换为纯文字。
 - `publish_date`：用于计算文章编号和日更天数。如 frontmatter `published` 为空，使用今日日期。
+- **长图标记**：正文图片中，高度明显大于宽度的截图（如手机截图、对话截图、网页长截图）标记为 `long`，在区块 5 中使用滚动容器渲染（见 WeChat HTML Style）。Unsplash 风景/人物图标记为 `normal`。
 
 ## Dynamic Field Calculation
 
@@ -224,7 +225,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 ### 区块 6：END 图片
 
 ```html
-<img src="https://mmbiz.qpic.cn/mmbiz_jpg/IwEs7jAvuX4BwlEECuqMgtE0lU0d7ic0IjwObNrRCgiazXh1SWfD6tl8V5KiaCriaWfico9dGlLV0UFumDyic94zyibkw/640?wx_fmt=jpeg" style="width:100%;display:block;margin:24px auto 0;border-radius:0;">
+<img src="https://mmbiz.qpic.cn/mmbiz_jpg/IwEs7jAvuX4BwlEECuqMgtE0lU0d7ic0IjwObNrRCgiazXh1SWfD6tL8V5KiaCriaWfico9dGlLV0UFumDyic94zyibkw/640?wx_fmt=jpeg" style="width:100%;display:block;margin:24px auto 0;border-radius:0;">
 ```
 
 ---
@@ -293,25 +294,42 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 - 优先使用 `section`、`p`、`span`、`strong`、`a`、`img`、`blockquote`、`h2`
 - 不依赖复杂 `flex`、`grid`、外部 CSS 文件或 JavaScript
 - 所有样式写成行内 style
-- 正文字号 16px，行高 1.75，颜色 #353535，段落间距 0.8em
+- 正文字号 16px，行高 1.75，颜色 #353535
+- **段落间距**：`margin:1.2em 0`（约一行高，段与段之间有明显呼吸感）
+- **H2 段前距**：`margin:40px 10px 10px 0`（标题前留出约一行空白，视觉分节清晰）
 
 **H2 标题**（正文各节）：
 
 ```html
-<h2 style="text-align:left;margin:20px 10px 10px 0;font-size:18px;font-weight:700;color:#222;padding-left:10px;border-left:5px solid rgb(248,57,41);">标题</h2>
+<h2 style="text-align:left;margin:40px 10px 10px 0;font-size:18px;font-weight:700;color:#222;padding-left:10px;border-left:5px solid rgb(248,57,41);">标题</h2>
 ```
 
 **正文段落**：
 
 ```html
-<p style="line-height:1.75;margin:0.8em 0;font-size:16px;color:#353535;">文字</p>
+<p style="line-height:1.75;margin:1.2em 0;font-size:16px;color:#353535;">文字</p>
 ```
 
-**正文图片**（非封面）：
+**正文图片——普通**（横版图、风景图等）：
 
 ```html
 <img src="{WX_URL}" style="border-radius:6px;display:block;margin:20px auto;max-width:95%;object-fit:contain;">
 <p style="line-height:1.6;margin:4px auto 20px;font-size:12px;color:#888;text-align:center;">Photo by ... on Unsplash</p>
+```
+
+**正文图片——长图滚动容器**（手机截图、对话截图、网页长截图等高度明显大于宽度的图片）：
+
+固定 66vh 高度，超出部分可上下滑动，避免长图撑开过多文章长度。
+
+```html
+<section style="margin:20px auto;max-width:95%;border-radius:8px;overflow:hidden;border:1px solid #eee;position:relative;">
+<div style="max-height:66vh;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;">
+<img src="{WX_URL}" style="display:block;width:100%;margin:0;border-radius:0;">
+</div>
+<div style="text-align:center;padding:6px 0;background:linear-gradient(to bottom,rgba(255,255,255,0.9),rgba(255,255,255,1));position:sticky;bottom:0;">
+<p style="margin:0;font-size:12px;color:#999;">👇 上下滑动查看完整图片</p>
+</div>
+</section>
 ```
 
 **引用块**：
@@ -354,6 +372,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 预览内容和最终上传内容必须是同一份完整正文，严禁截断。
 
 - 构建草稿 payload 时，把完整 `content` 写入临时 JSON 文件，用 `curl --data-binary @file` 或 Python `json` 模块上传。
+- **必须使用 `ensure_ascii=False`**：Python `json.dumps(payload, ensure_ascii=False)` 序列化后，用 `data=payload_json.encode('utf-8')` + `Content-Type: application/json; charset=utf-8` 发送。**严禁**用 `requests.post(url, json=payload)` —— 它内部默认 `ensure_ascii=True`，会把所有中文转成 `\uXXXX`。
 - 预览 HTML 生成后记录正文字符数和 MD5；上传前再计算一次，两者必须一致。
 - 检查正文开头、中部、结尾各一个锚点片段都存在于 payload `content` 中。
 - 不得把长 HTML 手写进一行 `curl -d`。
@@ -364,23 +383,23 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 1. 读取 AppID / AppSecret。
 2. 获取 access token。
-3. 扫描正文所有图片（本地 + 远程）并上传，拿到微信 CDN URL。
+3. 扫描正文所有图片（本地 + 远程）并上传，拿到微信 CDN URL。webp 格式需先用 Pillow 转为 JPG。
 4. 从 `PUBLISHED_ARTICLES_DIR` 读取最近 3 篇已发表文章的 `source` 字段，组装往期回顾。
 5. 计算 article_num、day_streak、word_count、read_min。
 6. 按 10 个区块顺序拼装完整 HTML。
-7. 生成预览 HTML 并等待用户确认。
-8. 用户确认后构建 draft payload 文件，执行 Content Integrity Rules。
-9. 若用户提供 `existing_draft_media_id`，调用更新草稿；否则新建草稿。
-10. 输出草稿结果。
+7. **Title / Digest 截断**：检查 title（≤34 字节）和 digest（≤53 字节），超限则自动截断并记录。
+8. 生成预览 HTML 并等待用户确认。
+9. 用户确认后构建 draft payload 文件（不含 `author` 字段），执行 Content Integrity Rules。
+10. 若用户提供 `existing_draft_media_id`，调用更新草稿；否则新建草稿。
+11. 输出草稿结果，含截断提醒和后台手动操作清单。
 
 ## Draft Payload Rules
 
 构建草稿时准备：
 
 ```yaml
-title:                  # 文章标题
-author:                 # 徐泽全
-digest:                 # 摘要，≤54字
+title:                  # 文章标题（自动截断，见下方字节限制）
+digest:                 # 摘要（自动截断，见下方字节限制）
 content:                # 完整 10 区块 HTML
 thumb_media_id:         # 封面图永久素材 media_id
 need_open_comment: 1    # 开评论
@@ -389,10 +408,38 @@ only_fans_can_comment: 0
 
 规则：
 
+- **不传 `author` 字段**：该公众号的 draft API 对 `author` 字段返回 45110 错误，作者名已在区块 7 个人介绍中展示。
 - `content` 必须是完整 HTML，不是 Markdown。
 - `content` 来自完整预览正文，不得截断。
 - 评论默认开启（`need_open_comment: 1`）。
 - **原创声明、赞赏、合集（tags 第一个）、创作来源（个人观点仅供参考）**：微信 API 不支持自动设置，上传后在后台手动操作。skill 在成功输出中统一提醒：「请到后台手动勾选：✅ 原创 ✅ 赞赏 ✅ 合集={tags[0]} ✅ 创作来源=个人观点仅供参考」。
+
+### Title / Digest 字节截断规则
+
+该公众号 draft API 的字段限制基于 **UTF-8 字节数**（非字符数），远低于官方文档标注值。超过限制会返回 errcode 45003 / 45110。**遇到超长直接截断，不要报错停止。**
+
+```python
+def truncate_to_bytes(text, max_bytes):
+    """将文本截断到不超过 max_bytes 的 UTF-8 字节数，保证不在多字节字符中间截断"""
+    encoded = text.encode('utf-8')
+    if len(encoded) <= max_bytes:
+        return text
+    truncated = encoded[:max_bytes]
+    # 回退到最近的完整字符边界
+    while truncated and (truncated[-1] & 0xC0) == 0x80:
+        truncated = truncated[:-1]
+    return truncated.decode('utf-8', errors='ignore')
+
+# 截断后告知用户：
+# "标题/摘要超过 API 字节限制，已自动截断为：'{截断后文本}'"
+```
+
+| 字段 | 字节上限 | 约等于 | 截断策略 |
+|------|---------|--------|---------|
+| `title` | **34 字节** | ≈ 10 个中文字 | 按字节截断，末尾不加省略号 |
+| `digest` | **53 字节** | ≈ 17 个中文字 | 按字节截断，末尾不加省略号 |
+
+> 截断后在输出结果中注明原始文本和截断后文本，提醒用户到后台修改为完整版。
 
 ## Error Handling
 
@@ -418,18 +465,23 @@ only_fans_can_comment: 0
 ## 公众号草稿已生成
 
 - 公众号：大橙小原
-- 标题：...
+- 标题：{API 中使用的标题}（若截断，注明原始标题）
+- 摘要：{API 中使用的摘要}（若截断，注明原始摘要）
 - 第 {ARTICLE_NUM} 篇原创 · 日更第 {DAY_STREAK}/{STREAK_TARGET} 天
 - 操作：新建草稿 / 更新草稿
 - draft media_id：...
 - 预览文件：...
-- 图片处理：封面 1 张 + 正文 N 张，全部上传成功
+- 图片处理：封面 1 张 + 正文 N 张（其中长图 X 张），全部上传成功
 
 请到公众号后台手动操作：
-✅ 原创声明
-✅ 开赞赏
-✅ 合集 = {tags[0]}
-✅ 创作来源 = 个人观点，仅供参考
+1. ⚠️ 修改标题为完整版：'{完整标题}'（如有截断）
+2. ⚠️ 修改摘要为完整版：'{完整摘要}'（如有截断）
+3. ✅ 原创声明
+4. ✅ 开赞赏
+5. ✅ 合集 = {tags[0]}
+6. ✅ 创作来源 = 个人观点，仅供参考
+
+发布后请说「发布：{文件名}」，我将自动执行归档流程。
 ```
 
 ## Quality Checklist
@@ -449,4 +501,58 @@ only_fans_can_comment: 0
 
 ## One Sentence Principle
 
-按固定 10 区块模板拼装完整文章，动态字段自动计算，预览确认后再上传；配置缺失就停，密钥不进文件，不能上传就不要假装上传。
+按固定 10 区块模板拼装完整文章，动态字段自动计算，标题摘要超长自动截断，预览确认后再上传；配置缺失就停，密钥不进文件，不能上传就不要假装上传。
+
+---
+
+## Post-Upload：发文归档流程
+
+草稿上传成功后，用户在公众号后台完成发布。当用户说「发布：[文件名]」「确认发布」时，按以下顺序执行归档：
+
+### 步骤 1：移动文件到已发表
+
+将文章从 `02_AREAS/个人成长/已整理/` 移动到 `02_AREAS/个人成长/已发表/`。
+
+文件名前缀改为**发表日期**（不是创建日期）。例如：
+- 整理时：`2026_05_06_战友问我Codex能不能批量生图.md`
+- 发表后：`2026-05-09_战友问我Codex能不能批量生图.md`（假设 5/9 发表）
+
+### 步骤 2：更新 frontmatter
+
+```yaml
+status: 已发表
+published: "2026-05-09"          # 实际发表日期
+published_date: "2026-05-09"     # 同上
+source: ""                       # 清空（发表后由同步脚本填入公众号链接）
+wiki: true
+wiki_summary: "核心洞察一句话摘要（15-30字）"
+```
+
+> `source` 字段留空，后续由公众号链接同步脚本自动填入 `https://mp.weixin.qq.com/s/...`。
+
+### 步骤 3：归档原始 voicenote
+
+在 `00_INBOX/想法/voicenotes/` 找到对应原始文件，更新其 frontmatter：
+
+```yaml
+status: 已整理
+organized: "2026-05-09"
+tags: [voicenotes, archive]
+```
+
+不移动文件，只追加标签。
+
+### 步骤 4：勾选每日习惯
+
+- 文件：`02_AREAS/个人成长/每日习惯.md`
+- 找到 `- [ ] 日更公众号：写作或整理一篇想法 🔺 🔁 every day 📅 XXXX-XX-XX` 行
+- 改为 `- [x] 日更公众号：写作或整理一篇想法 🔺 🔁 every day 📅 当天日期 ✅ 当天日期`
+- 在该行上方插入新的待办：`- [ ] 日更公众号：写作或整理一篇想法 🔺 🔁 every day 📅 当天日期`
+
+### 步骤 5：创建素材卡
+
+在 `02_AREAS/写作/素材库/` 创建素材卡，记录本文的核心素材和可复用观点。
+
+### 步骤 6：OS 同步（可选）
+
+如果文章中包含新概念或成长观察，调用 `os-sync` skill 沉淀到个人操作系统。
