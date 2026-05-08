@@ -319,18 +319,21 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 **正文图片——长图滚动容器**（手机截图、对话截图、网页长截图等高度明显大于宽度的图片）：
 
-三层嵌套结构，`height` + `overflow-y:auto` 放在**包裹图片的 div** 上（不在 img 上），WeChat 已验证可用。
+四层嵌套结构。关键：`height` + `overflow:hidden scroll` 放在**中间 `<section>`** 上（不是 `<img>` 上），`display:inline-block`。外层 section 为 border 容器，内层 img 只设 `width:100%`。
 
 ```html
-<section style="margin:20px auto;max-width:95%;border-radius:8px;border:1px solid #eee;">
-<div style="height:344px;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-x:hidden;">
-<img src="{WX_URL}" style="display:block;width:100%;margin:0;border-radius:0;">
-</div>
-<p style="margin:0;padding:6px 0;font-size:12px;color:#999;text-align:center;">👇 上下滑动查看完整图片</p>
+<section style="margin:0;padding:10px;display:block;max-width:100%;text-align:center;border:1px solid rgb(240,240,240);">
+<section style="margin:0;padding:0;display:inline-block;max-width:100%;">
+<section style="margin:0;padding:0;display:inline-block;max-width:100%;overflow:hidden scroll;height:344px;">
+<img src="{WX_URL}" style="margin:0;padding:0;display:block;max-width:100%;">
 </section>
+</section>
+</section>
+<p style="margin:4px 0 0;font-size:12px;color:#888;text-align:center;">{IMAGE_CAPTION}</p>
+<p style="margin:0;font-size:12px;color:#999;text-align:center;">👇 上下滑动查看完整图片</p>
 ```
 
-> `height:344px` 可根据图片比例调整，一般 300-400px 较合适。高度约束必须在容器 div 上，放在 img 上会导致图片撑开容器、无法滚动。
+> `height` 可根据图片比例调整（200-344px）。height 必须在 section 上，放在 img 上会被 WeChat 忽略导致容器撑满。图片描述/说明放在滚动容器之后、"上下滑动"提示之前。
 
 **引用块**：
 
