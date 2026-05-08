@@ -319,18 +319,18 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 **正文图片——长图滚动容器**（手机截图、对话截图、网页长截图等高度明显大于宽度的图片）：
 
-固定 66vh 高度，超出部分可上下滑动，避免长图撑开过多文章长度。
+三层嵌套结构，`height` + `overflow-y:auto` 放在**包裹图片的 div** 上（不在 img 上），WeChat 已验证可用。
 
 ```html
-<section style="margin:20px auto;max-width:95%;border-radius:8px;overflow:hidden;border:1px solid #eee;position:relative;">
-<div style="max-height:66vh;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;">
+<section style="margin:20px auto;max-width:95%;border-radius:8px;border:1px solid #eee;">
+<div style="height:344px;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-x:hidden;">
 <img src="{WX_URL}" style="display:block;width:100%;margin:0;border-radius:0;">
 </div>
-<div style="text-align:center;padding:6px 0;background:linear-gradient(to bottom,rgba(255,255,255,0.9),rgba(255,255,255,1));position:sticky;bottom:0;">
-<p style="margin:0;font-size:12px;color:#999;">👇 上下滑动查看完整图片</p>
-</div>
+<p style="margin:0;padding:6px 0;font-size:12px;color:#999;text-align:center;">👇 上下滑动查看完整图片</p>
 </section>
 ```
+
+> `height:344px` 可根据图片比例调整，一般 300-400px 较合适。高度约束必须在容器 div 上，放在 img 上会导致图片撑开容器、无法滚动。
 
 **引用块**：
 
@@ -352,6 +352,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 - 正文图片：使用 `uploadimg` 接口，返回 URL 直接用于 content HTML。
 - 上传失败立即停止，告知哪张图片失败。
 - 记录 原始URL → 微信URL 映射，更新草稿时只上传新增图片。
+- **构建草稿前必须验证**：content HTML 中所有 `<img src>` 必须指向 `mmbiz.qpic.cn`，任何 `unsplash.com` 或其他外部域名都会导致图片不显示。逐个检查，未上传的立即补传。
 
 ## Preview First
 
@@ -408,36 +409,22 @@ only_fans_can_comment: 0
 
 规则：
 
-- **不传 `author` 字段**：该公众号的 draft API 对 `author` 字段返回 45110 错误，作者名已在区块 7 个人介绍中展示。
+- **`author` 字段可选**：传 `'author': '徐泽全'`，已验证可用。
 - `content` 必须是完整 HTML，不是 Markdown。
 - `content` 来自完整预览正文，不得截断。
 - 评论默认开启（`need_open_comment: 1`）。
 - **原创声明、赞赏、合集（tags 第一个）、创作来源（个人观点仅供参考）**：微信 API 不支持自动设置，上传后在后台手动操作。skill 在成功输出中统一提醒：「请到后台手动勾选：✅ 原创 ✅ 赞赏 ✅ 合集={tags[0]} ✅ 创作来源=个人观点仅供参考」。
 
-### Title / Digest 字节截断规则
+### Title / Digest 截断规则
 
-该公众号 draft API 的字段限制基于 **UTF-8 字节数**（非字符数），远低于官方文档标注值。超过限制会返回 errcode 45003 / 45110。**遇到超长直接截断，不要报错停止。**
+title 和 digest 字段 **不预先截断**，直接使用用户提供的完整文本。
 
-```python
-def truncate_to_bytes(text, max_bytes):
-    """将文本截断到不超过 max_bytes 的 UTF-8 字节数，保证不在多字节字符中间截断"""
-    encoded = text.encode('utf-8')
-    if len(encoded) <= max_bytes:
-        return text
-    truncated = encoded[:max_bytes]
-    # 回退到最近的完整字符边界
-    while truncated and (truncated[-1] & 0xC0) == 0x80:
-        truncated = truncated[:-1]
-    return truncated.decode('utf-8', errors='ignore')
+保留 `truncate_to_bytes` 函数作为 fallback：如果 API 返回 errcode 45003 / 45110 且错误信息指向 title 或 digest 超长，再用该函数截断后重试。
 
-# 截断后告知用户：
-# "标题/摘要超过 API 字节限制，已自动截断为：'{截断后文本}'"
-```
-
-| 字段 | 字节上限 | 约等于 | 截断策略 |
-|------|---------|--------|---------|
-| `title` | **34 字节** | ≈ 10 个中文字 | 按字节截断，末尾不加省略号 |
-| `digest` | **53 字节** | ≈ 17 个中文字 | 按字节截断，末尾不加省略号 |
+| 字段 | 已验证可用长度 | 截断策略 |
+|------|-------------|---------|
+| `title` | ≥33 个中文字符（99 字节） | 仅在 API 报错时按字节截断，末尾不加省略号 |
+| `digest` | ≥25 个中文字符（75 字节） | 同上 |
 
 > 截断后在输出结果中注明原始文本和截断后文本，提醒用户到后台修改为完整版。
 
