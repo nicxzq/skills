@@ -38,4 +38,4 @@ fetch 工具会先检查 robots.txt，很多站点的 robots.txt 连接超时会
 
 1. 先尝试 WebSearch 找到图片直链（搜 `filetype:jpg [scene description]`）
 2. 再考虑用浏览器工具打开图片站点
-3. 最后才考虑用 Unsplash API（`hHTG3Vrvmp6Kh5-0Kx9kF5ENl3eZAOSaFuAc9gtZ0bI`）搜索更贴近主题的配图
+3. 最后才考虑用 Unsplash API（Key 见 `.env` `UNSPLASH_ACCESS_KEY`）搜索更贴近主题的配图
