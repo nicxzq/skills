@@ -144,7 +144,7 @@ existing_draft_media_id:  # 仅更新旧草稿时使用
 
 - `title`：优先 frontmatter `aliases[0]`；否则第一个 H1；否则文件名。
 - `digest`：优先 frontmatter 中 `**导读：**` 段落内容；否则第一段正文，截断到 54 字。
-- `body_markdown`：去掉 frontmatter YAML 块、`![[...]]` 嵌入、`[[xxx]]` 替换为纯文字。
+- `body_markdown`：去掉 frontmatter YAML 块、`![[...]]` 嵌入转为标准图片格式、`[[xxx]]` 替换为纯文字。**同时剥掉正文开头的 `**导读：**` 段落**——导读只在区块 3 灰底卡片中渲染，正文不重复。
 - `publish_date`：用于计算文章编号和日更天数。如 frontmatter `published` 为空，使用今日日期。
 - **长图标记**：正文图片中，高度明显大于宽度的截图（如手机截图、对话截图、网页长截图）标记为 `long`，在区块 5 中使用滚动容器渲染（见 WeChat HTML Style）。Unsplash 风景/人物图标记为 `normal`。
 
@@ -258,7 +258,9 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 ### 区块 9：往期回顾
 
-从 `PUBLISHED_ARTICLES_DIR` 读取最近 `PREVIOUS_ARTICLES_COUNT` 篇（按 frontmatter `published` 字段倒序，排除当前文章），取其 `source` 字段作为链接、`aliases[0]` 或文件名作为标题。
+从 `PUBLISHED_ARTICLES_DIR` 中选取与当前文章**主题最相近**的 `PREVIOUS_ARTICLES_COUNT` 篇（排除当前文章），取其 `source` 字段作为链接、`aliases[0]` 或文件名作为标题。
+
+**选取策略**：根据当前文章的 tags 和正文关键词，在已发表文章中进行主题匹配（关键词命中数排序），优先选主题相近的文章，而非按发布时间倒序取最新。
 
 若某篇 `source` 为空，在预览中标注 `⚠️ 链接待填` 并在上传前停止，要求用户补充。
 
@@ -297,24 +299,25 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 - 正文字号 16px，行高 1.75，颜色 #353535
 - **段落间距**：`margin:1.2em 0`（约一行高，段与段之间有明显呼吸感）
 - **H2 段前距**：`margin:40px 10px 10px 0`（标题前留出约一行空白，视觉分节清晰）
+- **左右内边距**：正文 `p`、`h2`、`img` 统一加 `padding:0 16px`，增加约一个字宽的左右留白，提升阅读舒适度
 
 **H2 标题**（正文各节）：
 
 ```html
-<h2 style="text-align:left;margin:40px 10px 10px 0;font-size:18px;font-weight:700;color:#222;padding-left:10px;border-left:5px solid rgb(248,57,41);">标题</h2>
+<h2 style="text-align:left;margin:40px 10px 10px 0;font-size:18px;font-weight:700;color:#222;padding-left:10px;padding-right:16px;border-left:5px solid rgb(248,57,41);">标题</h2>
 ```
 
 **正文段落**：
 
 ```html
-<p style="line-height:1.75;margin:1.2em 0;font-size:16px;color:#353535;">文字</p>
+<p style="line-height:1.75;margin:1.2em 0;font-size:16px;color:#353535;padding:0 16px;">文字</p>
 ```
 
 **正文图片——普通**（横版图、风景图等）：
 
 ```html
-<img src="{WX_URL}" style="border-radius:6px;display:block;margin:20px auto;max-width:95%;object-fit:contain;">
-<p style="line-height:1.6;margin:4px auto 20px;font-size:12px;color:#888;text-align:center;">Photo by ... on Unsplash</p>
+<img src="{WX_URL}" style="border-radius:6px;display:block;margin:20px auto;max-width:95%;object-fit:contain;padding:0 16px;">
+<p style="line-height:1.6;margin:4px auto 20px;font-size:12px;color:#888;text-align:center;padding:0 16px;">Photo by ... on Unsplash</p>
 ```
 
 **正文图片——长图滚动容器**（手机截图、对话截图、网页长截图等高度明显大于宽度的图片）：
