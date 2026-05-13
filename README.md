@@ -41,3 +41,4 @@ protected: true
 | [kb-deep-research](../../../.claude/skills/kb-deep-research/SKILL.md) | 深度文章：[主题] | 知识综合深度研究 |
 | [khazix-writer](../../../.claude/skills/khazix-writer/SKILL.md) | 写文章、写稿子 | 卡兹克风格公众号长文 |
 | [json-canvas](../../../.claude/skills/json-canvas/SKILL.md) | — | JSON Canvas 画布文件 |
+| [docx-to-markdown](docx-to-markdown/SKILL.md) | 处理docx、docx转md、课程笔记处理 | docx 转录 → 结构化 Obsidian markdown |
