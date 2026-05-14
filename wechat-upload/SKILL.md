@@ -147,6 +147,8 @@ existing_draft_media_id:  # 仅更新旧草稿时使用
 - `body_markdown`：去掉 frontmatter YAML 块、`![[...]]` 嵌入转为标准图片格式、`[[xxx]]` 替换为纯文字。**同时剥掉正文开头的 `**导读：**` 段落**——导读只在区块 3 灰底卡片中渲染，正文不重复。
 - `publish_date`：用于计算文章编号和日更天数。如 frontmatter `published` 为空，使用今日日期。
 - **长图标记**：正文图片中，高度明显大于宽度的截图（如手机截图、对话截图、网页长截图）标记为 `long`，在区块 5 中使用滚动容器渲染（见 WeChat HTML Style）。Unsplash 风景/人物图标记为 `normal`。
+- **日期行**：若文章末尾有 `（YYYY年M月D日记录，YYYY年M月D日整理）` 格式的文本，提取后放入区块 6（END 图片前），不在正文中重复渲染。
+- **所有图片圆角化**：正文中所有 `<img>` 统一加 `border-radius:6px`（封面、正文插图、END 图、二维码均适用）。
 
 ## Dynamic Field Calculation
 
@@ -222,10 +224,13 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 ---
 
-### 区块 6：END 图片
+### 区块 6：日期行 + END 图片
+
+若文章末尾有 `（YYYY年M月D日记录，YYYY年M月D日整理）` 格式的日期行，在 END 图片前以灰色小字展示。若文章无此行则跳过。
 
 ```html
-<img src="https://mmbiz.qpic.cn/mmbiz_jpg/IwEs7jAvuX4BwlEECuqMgtE0lU0d7ic0IjwObNrRCgiazXh1SWfD6tL8V5KiaCriaWfico9dGlLV0UFumDyic94zyibkw/640?wx_fmt=jpeg" style="width:100%;display:block;margin:24px auto 0;border-radius:0;">
+<p style="margin:24px 0 8px;font-size:13px;color:#aaa;text-align:center;">（{记录日期}记录，{整理日期}整理）</p>
+<img src="https://mmbiz.qpic.cn/mmbiz_jpg/IwEs7jAvuX4BwlEECuqMgtE0lU0d7ic0IjwObNrRCgiazXh1SWfD6tL8V5KiaCriaWfico9dGlLV0UFumDyic94zyibkw/640?wx_fmt=jpeg" style="width:100%;display:block;margin:0 auto;border-radius:6px;">
 ```
 
 ---
@@ -249,7 +254,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 ```html
 <section style="text-align:center;margin:20px 0;">
-  <img src="https://mmbiz.qpic.cn/sz_mmbiz_png/PaocencFaMDZmt1KzSe9B9D4djsVTTJ4aaALUxqxQmkjvQAHdviaWjnmLCgQbibryluA0iaMGAEpF8aYibhqhYmjtb2XfkWTpmoZKylQ5ibrPDNM/640?wx_fmt=png" style="width:200px;height:200px;display:block;margin:0 auto 8px;">
+  <img src="https://mmbiz.qpic.cn/sz_mmbiz_png/PaocencFaMDZmt1KzSe9B9D4djsVTTJ4aaALUxqxQmkjvQAHdviaWjnmLCgQbibryluA0iaMGAEpF8aYibhqhYmjtb2XfkWTpmoZKylQ5ibrPDNM/640?wx_fmt=png" style="width:200px;height:200px;display:block;margin:0 auto 8px;border-radius:6px;">
   <p style="margin:0;font-size:13px;color:#888;">— 长按或扫一扫，加我好友 —</p>
 </section>
 ```
@@ -347,6 +352,8 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 **加粗**：`color:rgb(248,57,41);font-weight:700`
 
 **注意**：正文第一张图片作为封面（区块 2），在正文中**不重复渲染**。
+
+**所有图片圆角化**：全文所有 `<img>` 标签统一添加 `border-radius:6px`，包括封面图、正文插图、END 图片、二维码，保持视觉风格一致。
 
 ## Images
 
