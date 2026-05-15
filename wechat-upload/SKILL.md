@@ -304,7 +304,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 - 正文字号 16px，行高 1.75，颜色 #353535
 - **段落间距**：`margin:1.2em 0`（约一行高，段与段之间有明显呼吸感）
 - **H2 段前距**：`margin:40px 10px 10px 0`（标题前留出约一行空白，视觉分节清晰）
-- **左右内边距**：正文 `p`、`h2`、`img` 统一加 `padding:0 16px`，增加约一个字宽的左右留白，提升阅读舒适度
+- **左右内边距**：正文 `p`、`h2` 统一加 `padding:0 16px`。**图片用 `<section style="padding:0 16px">` 容器包 `<img>` 实现对齐**，img 本身不加 padding——图片上的 padding 会在内部撑出白色空白，遮挡 `border-radius` 圆角效果
 
 **H2 标题**（正文各节）：
 
@@ -320,9 +320,13 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 
 **正文图片——普通**（横版图、风景图等）：
 
+用 `<section>` 容器包 `<img>`，容器加 `padding:0 16px` 实现与正文对齐，`<img>` 本身只加 `border-radius` 实现圆角，不加 padding。
+
 ```html
-<img src="{WX_URL}" style="border-radius:6px;display:block;margin:20px auto;max-width:95%;object-fit:contain;padding:0 16px;">
-<p style="line-height:1.6;margin:4px auto 20px;font-size:12px;color:#888;text-align:center;padding:0 16px;">Photo by ... on Unsplash</p>
+<section style="padding:0 16px;">
+<img src="{WX_URL}" style="border-radius:6px;display:block;margin:20px auto;max-width:100%;object-fit:contain;">
+<p style="line-height:1.6;margin:4px auto 20px;font-size:12px;color:#888;text-align:center;">Photo by ... on Unsplash</p>
+</section>
 ```
 
 **正文图片——长图滚动容器**（手机截图、对话截图、网页长截图等高度明显大于宽度的图片）：
@@ -333,7 +337,7 @@ read_min   = max(1, round(word_count / 500))   # 500字/分钟
 <section style="margin:0;padding:10px;display:block;max-width:100%;text-align:center;border:1px solid rgb(240,240,240);">
 <section style="margin:0;padding:0;display:inline-block;max-width:100%;">
 <section style="margin:0;padding:0;display:inline-block;max-width:100%;overflow:hidden scroll;height:344px;">
-<img src="{WX_URL}" style="margin:0;padding:0;display:block;max-width:100%;">
+<img src="{WX_URL}" style="margin:0;padding:0;display:block;max-width:100%;border-radius:6px;">
 </section>
 </section>
 </section>
