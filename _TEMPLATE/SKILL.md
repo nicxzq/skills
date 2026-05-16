@@ -1,6 +1,6 @@
 ---
 name: skill-name-with-hyphens
-description: Use when [specific triggering conditions — symptoms, situations, contexts]. Triggers: [触发词列表 if applicable].
+description: Use when [specific triggering conditions — symptoms, situations, contexts]. Triggers[触发词列表 if applicable].
 ---
 
 # Skill 标题

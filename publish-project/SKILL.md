@@ -1,6 +1,7 @@
 ---
 name: publish-project
-description: Use when a research or consulting project is ready to be published externally on carlxu.wiki/projects.html. Triggers: "发布项目" / "项目对外" / "注册到展示页" / "注册项目" / "发布咨询报告" / "publish project" / "project showcase".
+description: Use when a research or consulting project is ready to be published externally on carlxu.wiki/projects.html.
+Triggers: '"发布项目"  "项目对外" / "注册到展示页" / "注册项目" / "发布咨询报告" / "publish project" / "project showcase".'
 user-invocable: true
 allowed-tools: Read Glob Bash Agent
 ---
