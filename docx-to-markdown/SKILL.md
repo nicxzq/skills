@@ -1,6 +1,7 @@
 ---
 name: docx-to-markdown
-description: Use when processing docx transcript files into structured Obsidian markdown notes. Triggers: 处理docx, 转录转markdown, 课程笔记处理, docx转md, 批量生成笔记.
+description: Use when processing docx transcript files into structured Obsidian markdown notes. 
+Triggers: 处理docx, 转录转markdown, 课程笔记处理, docx转md, 批量生成笔记.
 ---
 
 # Docx 转录 → 结构化 Markdown

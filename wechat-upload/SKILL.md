@@ -3,6 +3,7 @@ name: wechat-upload
 description: 将中文内容排版成微信公众号兼容 HTML，并在用户确认预览后创建或更新公众号草稿。适用于"上传公众号""生成公众号草稿""Markdown 转公众号""排版公众号文章""发布到公众号草稿"等请求。必须先做配置检查和 HTML 预览，不得在用户确认前上传。
 user-invocable: true
 allowed-tools: Read Write Glob Grep Bash WebFetch
+Triggers: 上传公众号""生成公众号草稿""Markdown 转公众号""排版公众号文章""发布到公众号草稿"
 ---
 
 # WeChat Upload

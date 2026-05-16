@@ -1,6 +1,7 @@
 ---
 name: article-movie-stills
-description: 为 Obsidian 文章自动配插电影/剧集真实截图。当用户想给关于某部电影或剧集的文章配图、替换 Unsplash 占位图、或说"加剧照""配截图""插入电影画面"时使用。完整流程：识别场景需求 → 爬取截图源 → 下载图片 → 视觉审核 → 精准匹配章节 → 写入文章（含中文 caption）。Use this skill when the user wants to add or replace images in a movie/TV show article with real film stills. Trigger phrases： 配插图、插入剧照、加电影截图、用真实截图、movie stills、film screenshots、add scene captures.
+description: 为 Obsidian 文章自动配插电影/剧集真实截图。当用户想给关于某部电影或剧集的文章配图、替换 Unsplash 占位图、或说"加剧照""配截图""插入电影画面"时使用。完整流程：识别场景需求 → 爬取截图源 → 下载图片 → 视觉审核 → 精准匹配章节 → 写入文章（含中文 caption）。Use this skill when the user wants to add or replace images in a movie/TV show article with real film stills.
+Triggers: 配插图、插入剧照、加电影截图、用真实截图、movie stills、film screenshots、add scene captures.
 ---
 
 # 文章电影截图配插工作流

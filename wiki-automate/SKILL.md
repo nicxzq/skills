@@ -1,6 +1,7 @@
 ---
 name: wiki-automate
-description: Use when wikifying non-private carlxus vault content, running wiki builds, or deploying to carlxu.wiki. Triggers: wiki化、wiki scan、wiki build、构建wiki、部署wiki、wiki deploy、全量wiki化.
+description: Use when wikifying non-private carlxus vault content, running wiki builds, or deploying to carlxu.wiki. 
+Triggers: wiki化、wiki scan、wiki build、构建wiki、部署wiki、wiki deploy、全量wiki化.
 ---
 
 # Wiki 自动化
